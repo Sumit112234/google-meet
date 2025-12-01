@@ -7,6 +7,7 @@ import Link from "next/link"
 import { useAuthContext } from "@/components/auth-provider"
 import { apiClient } from "@/lib/api-client"
 import { useToast } from "@/hooks/use-toast"
+import { signOut } from '@/lib/auth';
 
 
 export default function GoogleMeetClone() {
@@ -209,17 +210,23 @@ function formatDateTime() {
             <div className="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center text-white text-3xl font-medium mx-auto mb-3">
               {user?.displayName ? user.displayName.charAt(0).toUpperCase() : 'U'}
             </div>
-            <h3 className="font-medium text-lg text-popover-foreground">{user.displayName}</h3>
-            <p className="text-sm text-muted-foreground">{user.email}</p>
+            <h3 className="font-medium text-lg text-popover-foreground">{user?.displayName}</h3>
+            <p className="text-sm text-muted-foreground">{user?.email}</p>
             <button className="mt-4 px-6 py-2 border border-border rounded-full hover:bg-accent text-sm text-popover-foreground">
               Manage your Google Account
             </button>
           </div>
-          <div className="border-t border-border p-2">
-            <button className="w-full text-left px-4 py-2 rounded text-sm hover:bg-accent text-popover-foreground">
+         {user ? (<div className="border-t border-border p-2">
+            <button onClick={()=>{router.push('/login') ; signOut()}} className="w-full text-left px-4 py-2 rounded text-sm hover:bg-accent text-popover-foreground">
               Sign out
             </button>
-          </div>
+          </div>)
+          :
+          (<div className="border-t border-border p-2">
+            <button onClick={()=>{router.push('/login')}} className="w-full text-left px-4 py-2 rounded text-sm hover:bg-accent text-popover-foreground">
+              Sign In
+            </button>
+          </div>)}
         </div>
       )}
 
