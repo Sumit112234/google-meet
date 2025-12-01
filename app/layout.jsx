@@ -1,0 +1,125 @@
+// import  { Metadata } from 'next'
+// import { Analytics } from '@vercel/analytics/next'
+// import './globals.css'
+
+// import { Geist_Mono, Inter as V0_Font_Inter, Geist_Mono as V0_Font_Geist_Mono, Source_Serif_4 as V0_Font_Source_Serif_4 } from 'next/font/google'
+
+// // Initialize fonts
+// const _inter = V0_Font_Inter({ subsets: ['latin'], weight: ["100","200","300","400","500","600","700","800","900"] })
+// const _geistMono = V0_Font_Geist_Mono({ subsets: ['latin'], weight: ["100","200","300","400","500","600","700","800","900"] })
+// const _sourceSerif_4 = V0_Font_Source_Serif_4({ subsets: ['latin'], weight: ["200","300","400","500","600","700","800","900"] })
+
+
+
+// export default function RootLayout({
+//   children,
+// }) {
+//   return (
+//     <html lang="en">
+//       <body className={`font-sans antialiased`}>
+//         {children}
+//         <Analytics />
+//       </body>
+//     </html>
+//   )
+// }
+
+
+import "./globals.css"
+import { AuthProvider } from "@/components/auth-provider"
+import { ThemeProvider } from "@/components/theme-provider"
+import { Toaster } from "@/components/ui/toaster"
+
+export const metadata = {
+  title: 'meeting',
+  description: 'Created by Sumit',
+  generator: 'Sumit',
+  icons: {
+    icon: [
+      {
+        url: '/icon-light-32x32.png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/icon-dark-32x32.png',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: '/icon.svg',
+        type: 'image/svg+xml',
+      },
+    ],
+    apple: '/apple-icon.png',
+  },
+}
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
+      <body className="font-sans antialiased">
+        <ThemeProvider>
+          <AuthProvider>
+            {children}
+            <Toaster />
+          </AuthProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}
+
+// import { Geist as GeistSans, Geist_Mono as GeistMono } from "next/font/google"
+// import "./globals.css"
+// import { AuthProvider } from "@/components/auth-provider"
+// import { ThemeProvider } from "@/components/theme-provider"
+// import { Toaster } from "@/components/ui/toaster"
+
+// const geistSans = GeistSans({ subsets: ["latin"] })
+// const geistMono = GeistMono({ subsets: ["latin"] })
+
+// export const metadata = {
+//   title: 'meeting',
+//   description: 'Created by Sumit',
+//   generator: 'Sumit',
+//   icons: {
+//     icon: [
+//       {
+//         url: '/icon-light-32x32.png',
+//         media: '(prefers-color-scheme: light)',
+//       },
+//       {
+//         url: '/icon-dark-32x32.png',
+//         media: '(prefers-color-scheme: dark)',
+//       },
+//       {
+//         url: '/icon.svg',
+//         type: 'image/svg+xml',
+//       },
+//     ],
+//     apple: '/apple-icon.png',
+//   },
+// }
+
+// export default function RootLayout({ children }) {
+//   return (
+//     <html lang="en" suppressHydrationWarning>
+//       {/* <body className={`${geistSans.className} ${geistMono.className} antialiased`}> */}
+//       <body className={`font-sans antialiased`}>
+//         <ThemeProvider>
+//           <AuthProvider>
+//             {children}
+//             <Toaster />
+//           </AuthProvider>
+//         </ThemeProvider>
+//       </body>
+//     </html>
+//   )
+// }
+
+// export const metadata = {
+//       generator: 'v0.app'
+//     };
