@@ -29,6 +29,7 @@ import "./globals.css"
 import { AuthProvider } from "@/components/auth-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
+import MobileScreenBlocker from "../components/SmallScreenBlocker"
 
 export const metadata = {
   title: 'meeting',
@@ -63,7 +64,9 @@ export default function RootLayout({ children }) {
       <body className="font-sans antialiased">
         <ThemeProvider>
           <AuthProvider>
-            {children}
+            <MobileScreenBlocker>
+              {children}
+            </MobileScreenBlocker>
             <Toaster />
           </AuthProvider>
         </ThemeProvider>
