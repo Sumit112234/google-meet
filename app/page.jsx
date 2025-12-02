@@ -63,14 +63,17 @@ export default function GoogleMeetClone() {
 
   const slides = [
     {
+      img: 'https://www.gstatic.com/meet/user_edu_safety_light_e04a2bbb449524ef7e49ea36d5f25b65.svg',
       title: "Get a link you can share",
       description: "Click New meeting to get a link you can send to people you want to meet with"
     },
     {
+      img: 'https://www.gstatic.com/meet/user_edu_scheduling_light_b352efa017e4f8f1ffda43e847820322.svg',
       title: "Your meeting is safe",
       description: "No one can join a meeting unless invited or admitted by the host"
     },
     {
+      img: 'https://www.gstatic.com/meet/user_edu_get_a_link_light_90698cd7b4ca04d3005c962a3756c42d.svg',
       title: "Easy screen sharing",
       description: "Share your screen with participants to make collaboration seamless"
     }
@@ -305,8 +308,9 @@ function formatDateTime() {
 
             <div className="w-64 h-64 rounded-full flex items-center justify-center mb-8 bg-gradient-to-br from-primary/20 to-primary/30">
               <div className="relative">
-                <svg width="200" height="200" viewBox="0 0 200 200">
-                  {/* Illustration */}
+                <img src={slides[currentSlide].img} alt="--" srcset="" />
+                {/* <svg width="200" height="200" viewBox="0 0 200 200">
+                  
                   <circle cx="60" cy="100" r="30" fill="#FDB91A" />
                   <rect x="50" y="120" width="20" height="40" fill="#FDB91A" rx="10" />
                   <rect x="30" y="140" width="60" height="20" fill="#F5F5F5" rx="10" />
@@ -317,7 +321,7 @@ function formatDateTime() {
                   
                   <circle cx="100" cy="60" r="25" fill="#4285F4" />
                   <path d="M85 65 L115 65 M85 75 L115 75" stroke="white" strokeWidth="3" />
-                </svg>
+                </svg> */}
               </div>
             </div>
 

@@ -33,7 +33,7 @@ export function ChatPanel({ meetingId, currentUser, onClose }) {
   }
 
   return (
-    <Card className="h-full flex flex-col shadow-2xl">
+    <Card className="h-8/9 flex flex-col shadow-2xl">
       <CardHeader className="border-b p-3 sm:p-6">
         <div className="flex items-center justify-between">
           <div>

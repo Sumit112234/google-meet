@@ -4,6 +4,7 @@ import { Mic, MicOff, Video, VideoOff, MonitorUp, MessageSquare, Users, Hand, Mo
 import { PhoneOff,  Settings } from "lucide-react"
 import { useLocalParticipant } from "@livekit/components-react"
 import { updateParticipantState } from "@/lib/realtime"
+import EmojiReactionPicker from './EmojiReactionPicker';
 
 export function MeetingControlsLivekit({
   meetingId,
@@ -134,14 +135,16 @@ export function MeetingControlsLivekit({
           </button>
 
           {/* Emoji/Reactions */}
-          <button className="p-4 rounded-full bg-[#3C4043] hover:bg-[#4d5156] transition-colors">
+          {/* <button className="p-4 rounded-full bg-[#3C4043] hover:bg-[#4d5156] transition-colors">
             <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-          </button>
+          </button> */}
+
+          <EmojiReactionPicker/>
 
           {/* Captions */}
-          <button className="p-4 rounded-full bg-[#3C4043] hover:bg-[#4d5156] transition-colors">
+          <button onClick={onToggleChat} className="p-4 rounded-full bg-[#3C4043] hover:bg-[#4d5156] transition-colors">
             <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
             </svg>

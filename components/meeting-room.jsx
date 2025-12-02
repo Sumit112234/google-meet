@@ -58,7 +58,7 @@ export function MeetingRoom({ meetingId, currentUser }) {
       await apiClient.updateMeetingStatus(meetingId, false)
     }
 
-    router.push("/dashboard")
+    router.push("/leave")
   }
 
   const handleToggleHand = async () => {
